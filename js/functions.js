@@ -39,6 +39,16 @@ function extractDigits(value) {
   return Number(digits.join(''));
 }
 
+function canScheduleMeeting(workStart, workEnd, meetingStart, duration) {
+  const toMinutes = (time) => {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const start = toMinutes(meetingStart);
+  return start >= toMinutes(workStart) && start + duration <= toMinutes(workEnd);
+}
+
 // ==========================================
 // Проверка работы функций (тесты из задания)
 // ==========================================
@@ -69,3 +79,11 @@ assertResult(extractDigits('а я томат'), NaN);
 assertResult(extractDigits(2023), 2023);
 assertResult(extractDigits(-1), 1);
 assertResult(extractDigits(1.5), 15);
+
+// Тесты для canScheduleMeeting
+assertResult(canScheduleMeeting('08:00', '17:30', '14:00', 90), true);
+assertResult(canScheduleMeeting('8:0', '10:0', '8:0', 120), true);
+assertResult(canScheduleMeeting('08:00', '14:30', '14:00', 90), false);
+assertResult(canScheduleMeeting('14:00', '17:30', '08:0', 90), false);
+assertResult(canScheduleMeeting('8:00', '17:30', '08:00', 900), false);
+assertResult(canScheduleMeeting('08:5', '8:06', '8:05', 1), true);
