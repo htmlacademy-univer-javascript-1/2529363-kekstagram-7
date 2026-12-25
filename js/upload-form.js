@@ -1,3 +1,6 @@
+import { resetEffects } from './effects.js';
+import { resetScale } from './scale.js';
+
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const HASHTAG_PATTERN = /^#[a-zа-яё0-9]{1,19}$/i;
@@ -27,26 +30,10 @@ const hasUniqueHashtags = (value) => {
   return hashtags.length === new Set(hashtags).size;
 };
 
-pristine.addValidator(
-  hashtagsInput,
-  hasValidHashtags,
-  'Хэш-тег должен начинаться с #, содержать только буквы и цифры и быть не длиннее 20 символов'
-);
-pristine.addValidator(
-  hashtagsInput,
-  hasValidHashtagCount,
-  `Нельзя указать больше ${MAX_HASHTAG_COUNT} хэш-тегов`
-);
-pristine.addValidator(
-  hashtagsInput,
-  hasUniqueHashtags,
-  'Хэш-теги не должны повторяться'
-);
-pristine.addValidator(
-  descriptionInput,
-  (value) => value.length <= MAX_COMMENT_LENGTH,
-  `Длина комментария не может превышать ${MAX_COMMENT_LENGTH} символов`
-);
+pristine.addValidator(hashtagsInput, hasValidHashtags, 'Хэш-тег должен начинаться с #, содержать только буквы и цифры и быть не длиннее 20 символов');
+pristine.addValidator(hashtagsInput, hasValidHashtagCount, `Нельзя указать больше ${MAX_HASHTAG_COUNT} хэш-тегов`);
+pristine.addValidator(hashtagsInput, hasUniqueHashtags, 'Хэш-теги не должны повторяться');
+pristine.addValidator(descriptionInput, (value) => value.length <= MAX_COMMENT_LENGTH, `Длина комментария не может превышать ${MAX_COMMENT_LENGTH} символов`);
 
 const isTextFieldFocused = () => document.activeElement === hashtagsInput || document.activeElement === descriptionInput;
 
@@ -65,6 +52,8 @@ function openUploadForm() {
 
 function closeUploadForm() {
   uploadForm.reset();
+  resetScale();
+  resetEffects();
   pristine.reset();
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
