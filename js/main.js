@@ -1,8 +1,9 @@
+import { getData } from './api.js';
 import { openBigPicture } from './big-picture.js';
-import { createPhotos } from './photo-data.js';
+import { showDataError } from './messages.js';
 import { renderThumbnails } from './thumbnails.js';
 import './upload-form.js';
 
-const photos = createPhotos();
-window.mockPhotos = photos;
-renderThumbnails(photos, openBigPicture);
+getData()
+  .then((photos) => renderThumbnails(photos, openBigPicture))
+  .catch(showDataError);
