@@ -17,10 +17,13 @@ const load = async (route, method = Method.GET, body = null) => {
     throw new Error(`Ошибка загрузки данных: ${response.status} ${response.statusText}`);
   }
 
-  return response.json();
+  return response;
 };
 
-const getData = () => load(Route.GET_DATA);
+const getData = async () => {
+  const response = await load(Route.GET_DATA);
+  return response.json();
+};
 const sendData = (body) => load(Route.SEND_DATA, Method.POST, body);
 
 export { getData, sendData };
